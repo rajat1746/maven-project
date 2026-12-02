@@ -29,6 +29,14 @@ pipeline {
             ls -lh /opt/tomcat/webapps/webapp.war
         '''
     }
+
+    stage('SonarQube Analysis') {
+    steps {
+        withSonarQubeEnv('SonarQube') {
+            sh 'mvn sonar:sonar'
+        }
+    }
+}
 }
 
 
