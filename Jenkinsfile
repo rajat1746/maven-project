@@ -12,15 +12,16 @@ pipeline {
         }
 
         stage('Build + SonarQube Analysis') {
-            steps {
-                withMaven(jdk: 'JAVA_HOME', maven: 'MAVEN_HOME') {
-                    withSonarQubeEnv('SonarQube') {
-                        sh 'mvn package sonar:sonar'
-                    }
-                }
+    steps {
+        withMaven(jdk: 'JAVA_HOME', maven: 'MAVEN_HOME') {
+            withSonarQubeEnv('SonarQube') {
+                sh '''
+                    mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar
+                '''
             }
         }
-
+    }
+}
         // stage('Deploy code on Tomcat') {
         //     steps {
         //         sh '''
