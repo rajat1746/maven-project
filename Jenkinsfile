@@ -33,8 +33,8 @@ stage('Push Docker Image') {
         withCredentials([
             usernamePassword(
                 credentialsId: 'DockerHubCredentials',
-                usernameVariable: 'rksingh86262@gmail.com',
-                passwordVariable: 'Sampat@2024'
+                usernameVariable: 'DOCKER_USER',
+                passwordVariable: 'DOCKER_PASS'
             )
         ]) {
             sh '''
