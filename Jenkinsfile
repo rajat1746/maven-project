@@ -27,17 +27,27 @@ pipeline {
             }
         }
 
-        stage('Push Docker Image') {
-            steps {
-                withDockerRegistry(
-                    credentialsId: 'DockerHubCredentials',
-                    url: 'https://index.docker.io/v1/'
-                ) {
-                    sh '''
-                        docker push rajatksingh/ethans954:latest
-                    '''
-                }
-            }
+        
+stage('Push Docker Image') {
+    steps {
+        withCredentials([
+            usernamePassword(
+                credentialsId: 'DockerHubCredentials',
+                usernameVariable: 'rksingh86262@gmail.com',
+                passwordVariable: 'Sampat@2024'
+            )
+        ]) {
+            sh '''
+                echo "$DOCKER_PASS" | docker login \
+                    -u "$DOCKER_USER" --password-stdin
+
+                docker push rajatksingh/ethans954:latest
+
+                docker logout
+            '''
         }
+    }
+}
+
     }
 }
